@@ -17,7 +17,7 @@ Singleton.getInstance = function (name) {
     return this.instance;
 }
 
-var a = Singleton.getInstance('test1');
+var a = Singleton.getInstance('test1');  // 该缺点是需要通过getInstance来获取唯一对象，使用者必须知道这是一个单例类
 var b = Singleton.getInstance('test2');
 
 console.log('a= ', a.getName());
@@ -25,8 +25,84 @@ console.log('b= ', b.getName());
 
 a=test1
 b=test1
+
+// 或
+var Singleton = function (name) {
+    this.name = name;
+}
+Singleton.prototype.getName = function () {
+    return this.name;
+}
+Singleton.getInstance = (function () {
+    var instance = null;
+    return function (name) {
+        if (!instance) {
+            instance = new Singleton(name);
+        }
+        return instance;
+    }
+})()
+
+var c = Singleton.getInstance('test3');
+var d = Singleton.getInstance('test4');
+
+console.log('c=', c.getName());
+console.log('d=', d.getName());
+
+c= test3
+d= test3
 ```
 
 ```
+// 透明的单例模式
 
+```
+var CreateDiv = (function () { 
+    var instance;
+
+    var CreateDiv = function (html) {
+        if (instance) {
+            return instance;
+        }
+
+        this.html = html;
+        this.init();
+        return instance = this;
+    };
+
+    CreateDiv.prototype.init = function () {
+        var div = document.createElement('div');
+        div.innerHTML = this.html;
+        document.body.appendChild(div);
+    }
+    return CreateDiv;
+})()  // 使用自执行的匿名函数和闭包，让匿名函数返回真正的单例构造方法，不方便阅读
+
+var e = new CreateDiv('test5');
+var f = new CreateDiv('test6');
+```
+// 用代理实现单例
+var CreateDiv = function (html) {
+    this.html = html;
+    this.init();
+}
+
+CreateDiv.prototype.init = function () {
+    var div = document.createElement('div');
+    div.innerHTML = this.html;
+    document.body.appendChild(div);
+}
+
+var ProxySingletonCreateDiv = (function () {
+    var instance;
+    return function (html) {
+        if (!instance) {
+            instance = new CreateDiv(html);
+        }
+        return instance;
+    }
+})()
+
+var g = new ProxySingletonCreateDiv('test7');
+var f = new ProxySingletonCreateDiv('test8');
 ```
