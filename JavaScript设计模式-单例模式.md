@@ -127,3 +127,27 @@ var user = (function () {
   }
 })
 ```
+惰性单例指的是在需要的时候才创建对象实例。
+```
+var getSingle = function (fn) {  // 管理单例的职责
+    var result;
+    return function () {
+        return result || (result = fn.apply(this, arguments));
+    }
+}
+var createLoginLayer = function () {  // 创建对象的职责
+    var div = document.createElement('div');
+    div.innerHTML = '登录浮窗';
+    div.style.display = 'none';
+    document.body.appendChild(div);
+    return div;
+}
+
+var createSingleLoginLayer = getSingle(createLoginLayer);
+
+document.getElementById('loginBtn').onclick = function () {
+    var loginLayer = createSingleLoginLayer();
+    loginLayer.style.display = 'block';
+}
+```
+上例中，我们把创建实例对象的职责和管理单例的职责分别放在两个方法里，这两个方法可以独立变化而不互相影响，当他们连在一起的时候，就完成了创建唯一实例对象的功能。
