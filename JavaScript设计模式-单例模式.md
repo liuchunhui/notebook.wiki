@@ -105,3 +105,25 @@ var ProxySingletonCreateDiv = (function () {
 var g = new ProxySingletonCreateDiv('test7');
 var f = new ProxySingletonCreateDiv('test8');
 ```
+
+JavaScript是一门无类（class-free）语言。单例模式的核心是确保只有一个实例，并提供全局访问。全局变量不是单例模式，但在js开发中经常把全局变量当成单例来使用。
+全局变量存在很多问题，很容易造成命名空间污染，变量被覆盖。我们有必要尽量减少全局变量的使用，即使需要，也要把它的污染程度降到最低。
+1. 使用命名空间
+```
+var namespace = {
+    a: ...,
+    b: ...
+}
+```
+2. 使用闭包封装私有变量
+```
+var user = (function () {
+  var __name = 'tom', __age = 20;
+  
+  return {
+    getUserInfo: function () {
+        return __name + '-' + '__age';
+    } 
+  }
+})
+```
