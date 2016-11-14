@@ -55,8 +55,6 @@ d= test3
 
 ```
 // 透明的单例模式
-
-```
 var CreateDiv = (function () { 
     var instance;
 
@@ -80,6 +78,7 @@ var CreateDiv = (function () {
 
 var e = new CreateDiv('test5');
 var f = new CreateDiv('test6');
+```
 ```
 // 用代理实现单例
 var CreateDiv = function (html) {
