@@ -129,6 +129,7 @@ var user = (function () {
 ```
 惰性单例指的是在需要的时候才创建对象实例。
 ```
+// 点击登录，会弹出一个登录框，这个登录框在页面里总是唯一的。
 var getSingle = function (fn) {  // 管理单例的职责
     var result;
     return function () {
