@@ -4,6 +4,8 @@
 
 ```
 // 面向对象版策略模式
+
+// 策略类
 var performanceS = function () {}
 performanceS.prototype.calculate = function (salary) {
     return salary * 4;
@@ -42,4 +44,26 @@ console.log('A=', bonus.getBonus());
 
 bonus.setStrategy(new performanceB());
 console.log('B=', bonus.getBonus()); 
+```
+```
+// javascript实现
+var strategies = {
+    'S': function (salary) {
+	return salary * 4;
+    },
+    'A': function (salary) {
+	return salary * 3;
+    },
+    'B': function (salary) {
+	return salary * 2;
+    }
+}
+
+var calculateBonus = function (level, salary) {
+    return strategies[level](salary);
+}
+
+console.log('js=', calculateBonus('S', 10000));
+console.log('js=', calculateBonus('A', 10000));
+console.log('js=', calculateBonus('B', 10000));
 ```
