@@ -78,4 +78,36 @@ var B = {
 }
 xiaoming.sendFlower(B);
 ```
+```
+// 虚拟代理实现图片预加载
+// 直接给img标签设置src属性，由于图片过大或者网路不佳，图片的位置往往有段时间是一片空白。先用一张loading图片占位，然后用异步加载的方式加载图片，等图片加载好后填充到img节点里
 
+// 图片加载
+var myImage = (function () {
+    var imgNode = document.createElement('img');
+    document.body.appendChild(imgNode);
+
+    return {
+	setSrc: function (src) {
+	    imgNode.src = src;
+	}
+    }
+})();
+
+// 虚拟代理实现图片预加载
+var proxyImage = (function () {
+    var img = new Image;
+    img.onload = function () {  // 当图像装载完毕时调用的事件
+	myImage.setSrc(this.src);
+    }
+    return {
+	setSrc: function (src) {
+	    myImage.setSrc('./loading.gif');
+	    setTimeout(function() {
+                img.src = src;
+	    }, 2000)
+	}
+    }
+})();
+proxyImage.setSrc('./头像.jpg');
+```
