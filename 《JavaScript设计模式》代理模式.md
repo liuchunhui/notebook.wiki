@@ -188,3 +188,60 @@ miniConsole = {
 }
 ````
 4. 代理和本体接口的一致性  
+5. 缓存代理，对一些开销很大的运算结果提供存储，如果传递进来的参数跟之前一样，则可以直接返回前面存储的运算结果
+```
+// 缓存代理
+var mult = function () {
+	console.log('开始计算乘积：');
+	var a = 1;
+	for (var i = 0, l = arguments.length; i < l; i++) {
+		a = a * arguments[i];
+	}
+	return a;
+}
+
+var plus = function () {
+	console.log('开始计算加法：');
+	var a = 0;
+	for (var i = 0, l = arguments.length; i < l; i++) {
+		a = a + arguments[i];
+	}  
+	return a;
+}
+
+console.log(mult(2, 3));
+console.log(mult(2, 3, 4));
+
+var proxyMult = (function () {
+	var cache = [];
+	return function () {
+		var args = Array.prototype.join.call(arguments, ',');
+		if (args in cache) {  // 此处延伸：可实现ajax异步请求，缓存根据条件请求的结果。args参数为请求条件，像分页操作。
+			return cache[args];
+		}
+		return cache[args] = mult.apply(this, arguments);
+	}
+})();
+console.log(proxyMult(1, 2, 3, 4));
+console.log(proxyMult(1, 2, 3, 4));
+
+// 用高阶函数动态创建代理
+var createProxyFactory = function (fn){
+	var cache = [];
+	return function () {
+		var args = Array.prototype.join.call(arguments, ',');
+		if (args in cache) {
+			return cache[args];
+		}
+		return cache[args] = fn.apply(this, arguments);
+	}
+}
+
+var proxyMult = createProxyFactory(mult);
+var proxyPlus = createProxyFactory(plus);
+
+console.log(proxyMult(1, 2, 3, 4));
+console.log(proxyMult(1, 2, 3, 4));
+console.log(proxyPlus(1, 2, 3, 4));
+console.log(proxyPlus(1, 2, 3, 4));
+```
