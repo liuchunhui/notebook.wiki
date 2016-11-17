@@ -111,6 +111,7 @@ var proxyImage = (function () {
 })();
 proxyImage.setSrc('./头像.jpg');
 ```
+```
 // html
 <input type="checkbox" id="1" />1
 <input type="checkbox" id="2" />2
@@ -152,7 +153,5 @@ for (var i = 0, c; c = checkbox[i++];) {
 		}
 	}
 }
-```
-
 ```
 4. 代理和本体接口的一致性  
