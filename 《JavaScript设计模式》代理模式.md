@@ -111,3 +111,48 @@ var proxyImage = (function () {
 })();
 proxyImage.setSrc('./头像.jpg');
 ```
+// html
+<input type="checkbox" id="1" />1
+<input type="checkbox" id="2" />2
+<input type="checkbox" id="3" />3
+<input type="checkbox" id="4" />4
+<input type="checkbox" id="5" />5
+<input type="checkbox" id="6" />6
+<input type="checkbox" id="7" />7
+<input type="checkbox" id="8" />8
+
+// 虚拟代理合并http请求
+var synchronousFile = function (id) {
+    console.log('开始同步文件, id为：' + id);
+}
+
+var proxySynchronousFile = (function () {
+    var cache = [],  // 保存一段时间内需要同步的id
+	timer;  // 定时器
+
+    return function (id) {
+	cache.push(id);
+	if (timer) {  // 保证不会覆盖已经启动的定时器
+	    return;
+	}
+
+	timer = setTimeout(function () {
+	    synchronousFile(cache.join(','));  // 2秒后向本体发送需要同步的ID集合
+	    clearTimeout(timer);  // 清空定时器
+	    timer = null;
+	    cache.length = 0;  // 清空数组
+	}, 2000);
+    }    
+})();
+var checkbox = document.getElementsByTagName('input');
+for (var i = 0, c; c = checkbox[i++];) {
+	c.onclick = function () {
+		if (this.checked == true) {
+			proxySynchronousFile(this.id);
+		}
+	}
+}
+```
+
+```
+4. 代理和本体接口的一致性  
