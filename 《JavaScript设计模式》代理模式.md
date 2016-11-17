@@ -154,4 +154,37 @@ for (var i = 0, c; c = checkbox[i++];) {
 	}
 }
 ```
+````
+// 代理在惰性加载中的应用
+var cache = [];
+var miniConsole = {
+    log: function () {
+	var args = arguments;
+	cache.push(function () {
+	    return miniConsole.log.apply(miniConsole, args);
+	});
+    }
+}
+var handler = function (ev) {
+    if (ev.keyCode === 113) {
+	var script = document.createElement('script');
+	script.onload = function () {
+	    for (var i = 0, fn; fn = cache[i++];) {
+		fn();
+	    }
+	}
+	script.src = './miniConsole.js';
+	document.getElementsByTagName('head')[0].appendChild(script);
+	document.body.removeEventListener('keydown', handler);  // 只加载一次miniConsole.js
+    }
+}
+document.body.addEventListener('keydown', handler, false);  // 绑定监听事件
+
+// miniConsole.js
+miniConsole = {
+    log: function () {
+	console.log('来自迷你控制台输出：', Array.prototype.join.call(arguments));
+    }
+}
+````
 4. 代理和本体接口的一致性  
