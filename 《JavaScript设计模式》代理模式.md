@@ -63,20 +63,19 @@ xiaoming.sendFlower(B);
 虚拟代理把一些开销很大的对象，延迟到真正需要它的时候才去创建。
 ```
 // 虚拟代理
-    var xiaoming = {
-			sendFlower: function (target) {
-				target.receiveFlower();
-			}
-		}
-
-    var B = {
-    	receiveFlower: function () {
-    		A.listenGodMood(function () {
-    			var flower = new Flower('百合花');  // 在监听A心情10秒钟变好时，在去买鲜花
-    			A.receiveFlower(flower);
-    		})
-    	}
+var xiaoming = {
+    sendFlower: function (target) {
+	target.receiveFlower();
     }
-    xiaoming.sendFlower(B);
+}
+var B = {
+    receiveFlower: function () {
+        A.listenGodMood(function () {
+            var flower = new Flower('百合花');  // 在监听A心情10秒钟变好时，在去买鲜花
+            A.receiveFlower(flower);
+        })
+    }
+}
+xiaoming.sendFlower(B);
 ```
 
